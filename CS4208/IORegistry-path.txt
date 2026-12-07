@@ -1,0 +1,7 @@
+MacBookAir7,2
+└─ AppleACPIPlatformExpert
+   └─ PCI0@0
+      └─ AppleACPIPCI
+         └─ HDEF@1B  [layout-id = 126; Intel HDA controller 8086:9CA0]
+            └─ AppleHDAController@1B
+               └─ IOHDACodecDevice@1B,0  [CS4208 0x10134208; revision 0x00100300]

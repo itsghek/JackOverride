@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Author</key>
+	<string>Custom experimental resource for MacBook Air A1466 / CS4208</string>
+	<key>CodecID</key>
+	<integer>16904</integer>
+	<key>CodecName</key>
+	<string>Cirrus Logic CS4208 - A1466 speaker-only route</string>
+	<key>Revisions</key>
+	<array>
+		<integer>1049344</integer>
+	</array>
+	<key>Vendor</key>
+	<string>CirrusLogic</string>
+	<key>Files</key>
+	<dict>
+		<key>Layouts</key>
+		<array>
+			<dict>
+				<key>Comment</key>
+				<string>AppleHDA native layout 126 with only IntSpeaker output</string>
+				<key>Id</key>
+				<integer>126</integer>
+				<key>Path</key>
+				<string>layout126.xml.zlib</string>
+			</dict>
+		</array>
+		<key>Platforms</key>
+		<array>
+			<dict>
+				<key>Comment</key>
+				<string>AppleHDA PathMap 68 with only the internal speaker route</string>
+				<key>Id</key>
+				<integer>126</integer>
+				<key>Path</key>
+				<string>platforms126.xml.zlib</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

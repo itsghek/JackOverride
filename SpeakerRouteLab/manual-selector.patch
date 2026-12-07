@@ -1,0 +1,19 @@
+--- kern_alc.cpp
++++ kern_alc.cpp
+@@ -16,6 +16,7 @@
+ 
+ #include "kern_alc.hpp"
+ #include "kern_resources.hpp"
++#include "manual_route.hpp"
+ 
+ static AlcEnabler alcEnabler;
+ 
+@@ -535,6 +536,8 @@
+ 	}
+ 	
+ 	if ((progressState & ProcessingState::CallbacksWantRouting) && kextIndex == KextIdAppleHDA) {
++		cs4208PrepareManualSelector(patcher, index, address, size);
++
+ 		// AppleHDADriver::performPowerStateChange
+ 		KernelPatcher::RouteRequest requestPowerChange(symPerformPowerChange, performPowerChange, orgPerformPowerChange);
+ 		patcher.routeMultiple(index, &requestPowerChange, 1, address, size);
