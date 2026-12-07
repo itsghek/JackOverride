@@ -68,7 +68,7 @@ static NSDictionary *ReadState(NSString *helper, NSString *selection, NSString *
     (void)notification;
     self.statusItem = [NSStatusBar.systemStatusBar statusItemWithLength:NSVariableStatusItemLength];
     self.statusItem.button.image = [NSImage imageWithSystemSymbolName:@"speaker.wave.2"
-                                            accessibilityDescription:@"IndividualSource"];
+                                            accessibilityDescription:@"JackOverride"];
     NSMenu *menu = [[NSMenu alloc] init];
     menu.autoenablesItems = NO;
     menu.delegate = self;
@@ -176,7 +176,7 @@ int main(int argc, const char *argv[]) {
             return 0;
         }
         if (argc != 1) {
-            fprintf(stderr, "Usage: IndividualSource [--check]\n");
+            fprintf(stderr, "Usage: JackOverride [--check]\n");
             return 2;
         }
         NSApplication *app = NSApplication.sharedApplication;

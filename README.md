@@ -8,7 +8,7 @@
 **JackOverride** es un proyecto de codigo abierto para investigar y recuperar
 la seleccion manual de altavoces internos y audifonos en una Mac cuyo sensor
 del conector de 3,5 mm queda atascado en modo auriculares. Combina
-**IndividualSource**, una app de barra de menus para macOS, con el codigo
+una app de barra de menus para macOS, tambien llamada **JackOverride**, con el codigo
 fuente de un parche experimental AppleALC/AppleHDA para el codec Cirrus Logic
 CS4208. El equipo de referencia es un MacBook Air A1466, MacBookAir7,2,
 con macOS Sonoma y OpenCore Legacy Patcher (OCLP).
@@ -21,13 +21,13 @@ el jack ni deshabilitar globalmente su circuito.
 
 **English summary:** Open-source research into Mac stuck headphone mode,
 missing internal speakers and manual speaker/headphone output switching.
-Includes the IndividualSource macOS menu bar app, CoreAudio CLI tools, and
+Includes the JackOverride macOS menu bar app, CoreAudio CLI tools, and
 experimental CS4208 AppleALC/AppleHDA routing hooks tested on an Intel
 MacBook Air running macOS Sonoma with OCLP. Not a universal audio fix.
 
 ### Que incluye
 
-- **IndividualSource:** menu con Altavoces y Audifonos, icono segun la ruta
+- **App JackOverride:** menu con Altavoces y Audifonos, icono segun la ruta
   seleccionada, comprobacion del estado y errores visibles.
 - **Altavoces al abrir la app**, sin impedir cambios manuales posteriores.
 - **Selector CoreAudio por terminal**, integrado en la app y util por separado.
@@ -41,11 +41,10 @@ MacBook Air running macOS Sonoma with OCLP. Not a universal audio fix.
 
 | Componente | Lo que hace | Lo que no hace |
 |---|---|---|
-| IndividualSource y `cs4208-route` | Seleccionan fuentes de salida integradas que CoreAudio ya publica | No recuperan por si solos una ruta eliminada ni instalan el parche |
+| JackOverride y `cs4208-route` | Seleccionan fuentes de salida integradas que CoreAudio ya publica | No recuperan por si solos una ruta eliminada ni instalan el parche |
 | Parche V3 | Mantiene las opciones y favorece la seleccion manual en el CS4208 objetivo | No garantiza compatibilidad con otros modelos, codecs o versiones |
 
-El nombre del repositorio es **JackOverride**; el de la app sigue siendo
-**IndividualSource**. No son dos aplicaciones diferentes.
+El repositorio y la app se llaman **JackOverride**.
 
 Selector de barra de menus para alternar manualmente entre altavoces internos
 y audifonos del jack en una Mac con el sensor de presencia atascado.
@@ -109,7 +108,7 @@ sh SpeakerRouteLab/build.sh
 ```
 
 Si ya estan instaladas las Command Line Tools, omite el primer comando.
-La salida es `BuildSupport/output/speaker-route-lab/IndividualSource.app`.
+La salida es `BuildSupport/output/speaker-route-lab/JackOverride.app`.
 El bundle contiene su auxiliar; usa firma ad hoc local, no notarizacion.
 El script compila ademas las herramientas de terminal, pero no instala
 ni modifica controladores o configuraciones del sistema.
@@ -117,18 +116,18 @@ ni modifica controladores o configuraciones del sistema.
 Comprobar el backend **sin cambiar la salida**:
 
 ```sh
-BuildSupport/output/speaker-route-lab/IndividualSource.app/Contents/MacOS/IndividualSource --check
+BuildSupport/output/speaker-route-lab/JackOverride.app/Contents/MacOS/JackOverride --check
 ```
 
 Abrir la interfaz **selecciona Altavoces**:
 
 ```sh
-open BuildSupport/output/speaker-route-lab/IndividualSource.app
+open BuildSupport/output/speaker-route-lab/JackOverride.app
 ```
 
 ## Instalar y abrir al iniciar sesion
 
-1. Copia el bundle completo `IndividualSource.app` a `~/Applications`.
+1. Copia el bundle completo `JackOverride.app` a `~/Applications`.
    Cierra una copia anterior antes de reemplazarla; conserva una sola
    instancia abierta.
 2. Abre esa copia, no la del directorio de compilacion.
@@ -138,6 +137,11 @@ open BuildSupport/output/speaker-route-lab/IndividualSource.app
 
 No se registra automaticamente ni crea servicios privilegiados. Quita la
 entrada de Items de inicio para desactivar la apertura automatica.
+
+Si usabas la app con el nombre anterior IndividualSource, cierra esa copia,
+instala JackOverride y sustituye su entrada en Items de inicio. No ejecutes
+ambas a la vez: cada apertura solicita Altavoces una vez. Se conserva el
+identificador de bundle para mantener la identidad de la aplicacion.
 
 ## Herramientas y codigo para contribuir
 
@@ -187,7 +191,7 @@ salida a la vez; no es una herramienta para duplicar audio en ambas.
 
 ### Comienza con altavoces pero permite elegir audifonos despues?
 
-Si. IndividualSource solicita Altavoces una vez al abrirse. El temporizador
+Si. JackOverride solicita Altavoces una vez al abrirse. El temporizador
 posterior solo consulta el estado y no deshace las elecciones del usuario.
 Para que ocurra al entrar en macOS, agrega la app a Items de inicio.
 No se cambia la salida antes del inicio de sesion.

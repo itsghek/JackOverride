@@ -8,7 +8,7 @@
 **JackOverride** is an open-source macOS audio research project for Macs
 that remain in **headphone mode with nothing plugged into the 3.5 mm jack**,
 leaving internal speakers unavailable or automatically switching away from
-them. It combines **IndividualSource**, a macOS menu bar output selector,
+them. It combines the **JackOverride** macOS menu bar output selector
 with experimental **AppleALC/AppleHDA routing hooks for Cirrus Logic CS4208**.
 
 The reference hardware is an **Intel MacBook Air A1466 / MacBookAir7,2**,
@@ -32,14 +32,13 @@ can prevent macOS from booting. No physical sensor repair is performed.
 - Preserves research code, tests and porting notes for other developers.
 - Original project contributions are MIT licensed.
 
-The repository is called **JackOverride**. The app is called
-**IndividualSource**; they refer to the same project, not two separate apps.
+Both the repository and the app are called **JackOverride**.
 
 ## App versus driver patch
 
 | Component | Purpose | Important limitation |
 |---|---|---|
-| IndividualSource and `cs4208-route` | Select a built-in output source already exposed by CoreAudio | Cannot restore a missing headphone or speaker path by themselves |
+| JackOverride and `cs4208-route` | Select a built-in output source already exposed by CoreAudio | Cannot restore a missing headphone or speaker path by themselves |
 | Experimental V3 hooks | Keep both choices available and prefer the manually selected native path on the reference codec | Hardware, OS version, private symbols and ABI specific |
 
 The app does not change volume, set the system-wide default audio device,
@@ -95,7 +94,7 @@ modify EFI, or request administrator access.
 Output:
 
 ```text
-BuildSupport/output/speaker-route-lab/IndividualSource.app
+BuildSupport/output/speaker-route-lab/JackOverride.app
 ```
 
 The app bundles its helper, is locally ad hoc signed, and is not notarized.
@@ -104,13 +103,13 @@ No prebuilt app, kext or boot image is included in this source repository.
 Read-only backend check, which **does not select speakers**:
 
 ```sh
-BuildSupport/output/speaker-route-lab/IndividualSource.app/Contents/MacOS/IndividualSource --check
+BuildSupport/output/speaker-route-lab/JackOverride.app/Contents/MacOS/JackOverride --check
 ```
 
 Launch the menu bar interface, which **does select speakers once**:
 
 ```sh
-open BuildSupport/output/speaker-route-lab/IndividualSource.app
+open BuildSupport/output/speaker-route-lab/JackOverride.app
 ```
 
 ## Install and launch at login
@@ -119,7 +118,7 @@ open BuildSupport/output/speaker-route-lab/IndividualSource.app
    before replacing it and keep only one running instance.
 2. Open that installed copy.
 3. Go to **System Settings > General > Login Items > Open at Login**, click
-   **+**, and choose `IndividualSource.app`.
+   **+**, and choose `JackOverride.app`.
 4. To locate the user Applications folder, press **Cmd+Shift+G** in the
    file chooser and enter `~/Applications`.
 
@@ -127,6 +126,11 @@ The app appears in the menu bar, not the Dock. Login registration is manual:
 no LaunchAgent or privileged background service is installed. Remove the
 login item to stop automatic launch. Quitting the app leaves the current
 driver selection unchanged.
+
+If upgrading from the old IndividualSource name, quit that copy, install
+JackOverride and replace the old login item. Do not run both copies:
+each launch requests speakers once. The existing bundle identifier is
+preserved to keep the application identity.
 
 ## Tests
 

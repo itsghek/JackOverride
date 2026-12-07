@@ -2,7 +2,7 @@
 
 ## Separar interfaz y controlador
 
-IndividualSource usa `cs4208-route`, incluido dentro del bundle, para consultar
+JackOverride usa `cs4208-route`, incluido dentro del bundle, para consultar
 las fuentes del dispositivo integrado y escribir unicamente la propiedad
 CoreAudio de fuente de salida. Rechaza dispositivos integrados ambiguos y
 fuentes ausentes o no escribibles; comprueba el valor despues del cambio.

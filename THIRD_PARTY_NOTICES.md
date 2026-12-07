@@ -1,6 +1,6 @@
 # Third-party notices
 
-The root MIT license applies to original IndividualSource contributions.
+The root MIT license applies to original JackOverride contributions.
 It does not relicense dependencies, Apple software, or upstream patch context.
 
 ## AppleALC patch context
