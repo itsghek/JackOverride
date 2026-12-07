@@ -73,7 +73,8 @@ int main(int argc, const char *argv[]) {
             binary = path / "menu_test"
             subprocess.run(
                 ["xcrun", "clang", "-fobjc-arc", "-Wall", "-Wextra", "-Werror",
-                 "-framework", "Cocoa", "-I", str(source), str(path / "menu_test.m"),
+                 "-framework", "Cocoa", "-framework", "ServiceManagement",
+                 "-I", str(source), str(path / "menu_test.m"),
                  "-o", str(binary)], check=True)
             fixtures = [
                 "#!/bin/sh\nprintf 'backend failure' >&2\nexit 1\n",

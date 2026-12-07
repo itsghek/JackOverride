@@ -98,7 +98,8 @@ BuildSupport/output/speaker-route-lab/JackOverride.app
 ```
 
 The app bundles its helper, is locally ad hoc signed, and is not notarized.
-No prebuilt app, kext or boot image is included in this source repository.
+No prebuilt app, kext or boot image is tracked in this source repository.
+An app-only installer ZIP is distributed separately through GitHub Releases.
 
 Read-only backend check, which **does not select speakers**:
 
@@ -114,6 +115,24 @@ open BuildSupport/output/speaker-route-lab/JackOverride.app
 
 ## Install and launch at login
 
+### Installer with automatic login registration (0.2.0)
+
+Download and extract the Intel Mac ZIP from
+[Releases](https://github.com/itsghek/JackOverride/releases/latest).
+Quit the old app and double-click `Instalar-JackOverride.command`.
+It copies the app to `~/Applications` and requests native SMAppService
+login registration without sudo, a LaunchAgent, or EFI changes.
+It does not launch the app or change audio during installation.
+
+If macOS requires approval or rejects registration, the installer reports
+that condition rather than claiming automatic startup is enabled.
+Read the [complete bilingual installation guide](docs/INSTALL.md), including
+uninstall, old-name migration and ad hoc signature limitations.
+The download is not notarized; macOS may require explicit Open Anyway
+approval. Do not disable system security protections.
+
+### Manual installation from source
+
 1. Copy the complete app bundle to `~/Applications`. Quit any older copy
    before replacing it and keep only one running instance.
 2. Open that installed copy.
@@ -122,15 +141,27 @@ open BuildSupport/output/speaker-route-lab/JackOverride.app
 4. To locate the user Applications folder, press **Cmd+Shift+G** in the
    file chooser and enter `~/Applications`.
 
-The app appears in the menu bar, not the Dock. Login registration is manual:
-no LaunchAgent or privileged background service is installed. Remove the
-login item to stop automatic launch. Quitting the app leaves the current
-driver selection unchanged.
+The app appears in the menu bar, not the Dock. Normal launch does not register
+it automatically: use the installer or add it manually as above. Use
+`--disable-login` on the installed executable to unregister an installer-added
+item, or remove a manually added entry in Settings. No LaunchAgent or
+privileged background service is installed. Quitting the app leaves the
+current driver selection unchanged.
 
 If upgrading from the old IndividualSource name, quit that copy, install
 JackOverride and replace the old login item. Do not run both copies:
 each launch requests speakers once. The existing bundle identifier is
 preserved to keep the application identity.
+
+To build the installer ZIP locally:
+
+```sh
+sh SpeakerRouteLab/package.sh
+```
+
+The script refuses to overwrite an existing local package of the same version.
+The archive contains only the app, installer, instructions and licenses,
+not audio kexts, boot images or private backups.
 
 ## Tests
 

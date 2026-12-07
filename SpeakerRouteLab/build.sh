@@ -16,7 +16,7 @@ mkdir -p "$APP/Contents/MacOS"
 cp "$ROOT/SpeakerRouteLab/Sources/Info.plist" "$APP/Contents/Info.plist"
 cp "$OUT/cs4208-route" "$APP/Contents/MacOS/cs4208-route"
 xcrun clang -arch x86_64 -mmacosx-version-min=14.0 -fobjc-arc \
-    -Wall -Wextra -Werror -framework Cocoa \
+    -Wall -Wextra -Werror -framework Cocoa -framework ServiceManagement \
     "$ROOT/SpeakerRouteLab/Sources/main.m" -o "$APP/Contents/MacOS/JackOverride"
 codesign --force --sign - "$APP/Contents/MacOS/cs4208-route"
 codesign --force --sign - "$APP"

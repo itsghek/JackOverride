@@ -127,6 +127,24 @@ open BuildSupport/output/speaker-route-lab/JackOverride.app
 
 ## Instalar y abrir al iniciar sesion
 
+### Instalador con registro automatico (0.2.0)
+
+Descarga el ZIP para Mac Intel desde
+[Releases](https://github.com/itsghek/JackOverride/releases/latest).
+Descomprime, cierra la copia anterior y abre
+`Instalar-JackOverride.command`. Copia la app a `~/Applications` y solicita
+el registro nativo en los items de inicio usando SMAppService, sin sudo,
+LaunchAgents ni cambios de EFI. No abre la app ni cambia el audio al instalar.
+
+Si macOS exige aprobacion o rechaza el registro, el instalador lo indica:
+no anuncia inicio automatico habilitado sin comprobar ese estado.
+Consulta [las instrucciones completas](docs/INSTALL.md), incluidos
+desinstalacion, migracion del nombre antiguo y limitaciones de firma ad hoc.
+La descarga no esta notarizada; macOS puede pedir **Abrir igualmente**.
+No desactives las protecciones del sistema.
+
+### Instalacion manual desde el codigo fuente
+
 1. Copia el bundle completo `JackOverride.app` a `~/Applications`.
    Cierra una copia anterior antes de reemplazarla; conserva una sola
    instancia abierta.
@@ -135,13 +153,25 @@ open BuildSupport/output/speaker-route-lab/JackOverride.app
    sesion**, pulsa **+** y selecciona la app instalada.
 4. Si no encuentras la carpeta, pulsa **Cmd+Shift+G** y escribe `~/Applications`.
 
-No se registra automaticamente ni crea servicios privilegiados. Quita la
-entrada de Items de inicio para desactivar la apertura automatica.
+La apertura normal de la app no la registra por si sola. Puedes usar el
+instalador o agregarla manualmente como se indica arriba. Para quitar el
+registro del instalador, usa `--disable-login`; para una entrada manual,
+retirala en Ajustes. No se crean servicios privilegiados.
 
 Si usabas la app con el nombre anterior IndividualSource, cierra esa copia,
 instala JackOverride y sustituye su entrada en Items de inicio. No ejecutes
 ambas a la vez: cada apertura solicita Altavoces una vez. Se conserva el
 identificador de bundle para mantener la identidad de la aplicacion.
+
+Para construir el ZIP instalador desde el codigo:
+
+```sh
+sh SpeakerRouteLab/package.sh
+```
+
+Requiere que no exista ya un paquete de esa version en el output: el script
+no sobrescribe releases locales. Incluye solo la app, el instalador, las
+instrucciones y las licencias; no incluye kexts ni respaldos de la Mac.
 
 ## Herramientas y codigo para contribuir
 

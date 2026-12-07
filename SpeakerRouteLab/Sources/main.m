@@ -1,7 +1,38 @@
 #import <Cocoa/Cocoa.h>
+#import <ServiceManagement/ServiceManagement.h>
 
 static const unsigned SpeakerCode = 0x6973706b;
 static const unsigned HeadphoneCode = 0x6864706e;
+
+static int ConfigureLogin(BOOL enable) {
+    SMAppService *service = SMAppService.mainAppService;
+    NSError *error = nil;
+    if (enable && service.status != SMAppServiceStatusEnabled &&
+        service.status != SMAppServiceStatusRequiresApproval) {
+        if (![service registerAndReturnError:&error]) {
+            fprintf(stderr, "No se pudo registrar el inicio automatico: %s\n",
+                    error.localizedDescription.UTF8String);
+            return 1;
+        }
+    } else if (!enable && service.status != SMAppServiceStatusNotRegistered) {
+        if (![service unregisterAndReturnError:&error]) {
+            fprintf(stderr, "No se pudo quitar el inicio automatico: %s\n",
+                    error.localizedDescription.UTF8String);
+            return 1;
+        }
+    }
+    if (enable && service.status == SMAppServiceStatusRequiresApproval) {
+        fprintf(stderr, "Falta tu aprobacion en Ajustes del Sistema > General > Items de inicio.\n");
+        return 3;
+    }
+    if (service.status != (enable ? SMAppServiceStatusEnabled : SMAppServiceStatusNotRegistered)) {
+        fprintf(stderr, "El estado de inicio automatico no coincide con lo solicitado: %ld\n",
+                (long)service.status);
+        return 1;
+    }
+    puts(enable ? "Inicio automatico habilitado." : "Inicio automatico deshabilitado.");
+    return 0;
+}
 
 static NSDictionary *ReadState(NSString *helper, NSString *selection, NSString **failure) {
     NSTask *task = [[NSTask alloc] init];
@@ -164,6 +195,31 @@ static NSDictionary *ReadState(NSString *helper, NSString *selection, NSString *
 
 int main(int argc, const char *argv[]) {
     @autoreleasepool {
+        if (argc == 2 && strcmp(argv[1], "--login-status") == 0) {
+            switch (SMAppService.mainAppService.status) {
+                case SMAppServiceStatusNotRegistered: puts("not-registered"); return 0;
+                case SMAppServiceStatusEnabled: puts("enabled"); return 0;
+                case SMAppServiceStatusRequiresApproval: puts("requires-approval"); return 0;
+                case SMAppServiceStatusNotFound: puts("not-found"); return 0;
+            }
+            fprintf(stderr, "Estado de inicio automatico desconocido.\n");
+            return 1;
+        }
+        if (argc == 2 && strcmp(argv[1], "--enable-login") == 0)
+            return ConfigureLogin(YES);
+        if (argc == 2 && strcmp(argv[1], "--disable-login") == 0)
+            return ConfigureLogin(NO);
+        if (argc == 2 && strcmp(argv[1], "--can-install") == 0) {
+            for (NSRunningApplication *app in
+                 [NSRunningApplication runningApplicationsWithBundleIdentifier:
+                  NSBundle.mainBundle.bundleIdentifier]) {
+                if (app.processIdentifier != NSProcessInfo.processInfo.processIdentifier) {
+                    fprintf(stderr, "Cierra JackOverride o IndividualSource desde su menu antes de instalar.\n");
+                    return 1;
+                }
+            }
+            return 0;
+        }
         if (argc == 2 && strcmp(argv[1], "--check") == 0) {
             NSString *failure = nil;
             NSString *helper = [NSBundle.mainBundle pathForAuxiliaryExecutable:@"cs4208-route"];
@@ -176,7 +232,7 @@ int main(int argc, const char *argv[]) {
             return 0;
         }
         if (argc != 1) {
-            fprintf(stderr, "Usage: JackOverride [--check]\n");
+            fprintf(stderr, "Usage: JackOverride [--check | --login-status | --enable-login | --disable-login | --can-install]\n");
             return 2;
         }
         NSApplication *app = NSApplication.sharedApplication;

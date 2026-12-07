@@ -13,6 +13,21 @@ una vez. `refresh:` solo consulta. No convertir el temporizador en una
 seleccion periodica: impediria usar manualmente los audifonos.
 El test del menu compila el codigo real y comprueba la solicitud inicial.
 
+## Instalador e items de inicio
+
+`package.sh` compila y empaqueta la app con `Instalar-JackOverride.command`.
+El instalador usa una copia temporal y conserva el bundle anterior antes
+de activar el nuevo. Registra el inicio desde el ejecutable instalado, no
+desde la descarga. Si el registro falla, deja la app copiada y devuelve error.
+Las pruebas usan HOME temporal, bundles sinteticos firmados ad hoc y un
+ejecutable falso: no registran servicios reales ni modifican la instalacion
+del usuario. La aprobacion y el arranque en la siguiente sesion requieren
+validacion real en macOS, no se infieren de esos mocks.
+
+`--enable-login` y `--disable-login` usan SMAppService.mainAppService;
+`--login-status` permite consultar sin cambiar audio. No usar plists de
+LaunchAgents o AppleScript como fallback para eludir una denegacion.
+
 ## Parche V3
 
 La ruta del jack no puede seleccionarse si el perfil solo conserva altavoces.

@@ -10,9 +10,13 @@
 /docs/*
 !/docs/DEVELOPMENT.md
 !/docs/PUBLISHING.md
+!/docs/INSTALL.md
 !/SpeakerRouteLab/
 /SpeakerRouteLab/*
 !/SpeakerRouteLab/build.sh
+!/SpeakerRouteLab/package.sh
+!/SpeakerRouteLab/Instalar-JackOverride.command
+!/SpeakerRouteLab/test_installer.py
 !/SpeakerRouteLab/manual-selector.patch
 !/SpeakerRouteLab/native_trace.py
 !/SpeakerRouteLab/prepare_dual.py
